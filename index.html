@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Verification</title>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        :root {
+            --deep-rose: #ad1457;
+            --glass: rgba(255, 255, 255, 0.15);
+        }
+
+        body {
+            background: linear-gradient(-45deg, #ffdde1, #ee9ca7, #ffafbd, #ffc3a0);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- THE ORIGINAL SIDE BORDERS --- */
+        .side-border {
+            position: absolute;
+            top: 0;
+            width: 70px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            font-size: 24px;
+            z-index: 5;
+            border-left: 1px solid rgba(255, 255, 255, 0.3);
+            border-right: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .left-border { left: 0; }
+        .right-border { right: 0; }
+
+        /* Hide side borders on small phones to prevent overlapping */
+        @media (max-width: 600px) {
+            .side-border { width: 40px; font-size: 18px; }
+            .glass-card { width: 75% !important; }
+        }
+
+        /* --- LUXURY CENTER CARD --- */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 40px;
+            padding: 50px 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            width: 85%;
+            max-width: 400px;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        h2 { 
+            color: white; 
+            letter-spacing: 5px; 
+            font-weight: 300; 
+            text-transform: uppercase; 
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+
+        input {
+            padding: 18px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 15px;
+            outline: none;
+            width: 85%;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--deep-rose);
+            text-align: center;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            transform: scale(1.05);
+            background: #fff;
+        }
+
+        #status {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #fff;
+            background: rgba(173, 20, 87, 0.6);
+            padding: 20px;
+            border-radius: 20px;
+            display: none;
+            line-height: 1.6;
+        }
+
+        /* --- BACKGROUND PARTICLES --- */
+        .particle {
+            position: absolute;
+            z-index: 1;
+            pointer-events: none;
+            top: 110vh;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-130vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="side-border left-border">🌸<br>🌷<br>🌹<br>🌸<br>🌷</div>
+    <div class="side-border right-border">🌸<br>🌷<br>🌹<br>🌸<br>🌷</div>
+
+    <div class="glass-card">
+        <h2>Private Verification</h2>
+        <input type="text" id="magicInput" placeholder="ENTER SECRET WORD" autofocus>
+        <div id="status"></div>
+    </div>
+
+    <script>
+        // Background Scatter
+        const syms = ['🌸', '✨', '🤍', '🦋'];
+        for (let i = 0; i < 35; i++) {
+            let p = document.createElement('div');
+            p.className = 'particle';
+            p.innerText = syms[Math.floor(Math.random() * syms.length)];
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.fontSize = Math.random() * 20 + 15 + 'px';
+            p.style.animationDuration = Math.random() * 5 + 8 + 's';
+            p.style.animationDelay = Math.random() * 10 + 's';
+            document.body.appendChild(p);
+        }
+
+        const inputField = document.getElementById('magicInput');
+        const statusDiv = document.getElementById('status');
+        let hasTriggered = false;
+
+        // Typewriter logic
+        function typeWriter(text, i) {
+            if (i < text.length) {
+                statusDiv.innerHTML = text.substring(0, i + 1);
+                setTimeout(() => typeWriter(text, i + 1), 40);
+            }
+        }
+
+        inputField.addEventListener('input', (e) => {
+            const val = e.target.value.toUpperCase();
+            if (val === "ARPON1127" && !hasTriggered) {
+                hasTriggered = true;
+                statusDiv.style.display = 'block';
+                
+                const now = new Date();
+                const unlockDate = new Date('2026-01-01T00:00:00');
+                let msg = "";
+
+                if (now < unlockDate) {
+                    msg = "🌸 You are indeed Hannah! Sadly, it's not January 1st yet. Please come back on January 1st; an email has been sent to you if the verification has gone through the system.";
+                } else {
+                    msg = "✨ Happy New Year! Sending your gift email now...";
+                }
+
+                typeWriter(msg, 0);
+            }
+        });
+    </script>
+</body>
+</html>
